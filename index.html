@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="대학생을 위한 용돈 관리 가계부">
+  <title>용돈지기 - 대학생 가계부</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>용돈지기</h1>
+      <button type="button" class="ghost" id="openSettings">설정</button>
+    </header>
+
+    <nav class="cycle-nav" aria-label="기간 이동">
+      <button type="button" class="ghost" id="prevCycle" aria-label="이전 기간">‹</button>
+      <span id="cycleLabel"></span>
+      <button type="button" class="ghost" id="nextCycle" aria-label="다음 기간">›</button>
+    </nav>
+
+    <section class="card summary">
+      <p class="label" id="heroLabel"></p>
+      <p class="hero" id="heroAmount"></p>
+      <p class="hint" id="heroHint"></p>
+      <div class="bar"><div class="bar-fill" id="budgetBar"></div></div>
+      <dl class="stats">
+        <div><dt>쓸 수 있는 돈</dt><dd id="statBudget"></dd></div>
+        <div><dt>지출</dt><dd id="statSpent"></dd></div>
+        <div><dt>남은 돈</dt><dd id="statLeft"></dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">내역 추가</h2>
+      <form id="txForm">
+        <div class="segment">
+          <label><input type="radio" name="type" value="expense" checked><span>지출</span></label>
+          <label><input type="radio" name="type" value="income"><span>추가 수입</span></label>
+        </div>
+        <label class="field">금액
+          <input type="number" id="amount" min="1" max="100000000" step="1" inputmode="numeric" placeholder="0" required>
+        </label>
+        <div class="chips" id="categoryChips"></div>
+        <div class="row">
+          <label class="field">날짜
+            <input type="date" id="date" required>
+          </label>
+          <label class="field">메모
+            <input type="text" id="memo" maxlength="40" placeholder="예: 학식">
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" class="ghost" id="cancelEdit" hidden>취소</button>
+          <button type="submit" class="primary" id="submitBtn">추가하기</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>어디에 썼을까?</h2>
+      <ul id="categoryList" class="category-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>내역</h2>
+      <div id="txList"></div>
+    </section>
+
+    <p class="footnote">데이터는 이 브라우저에만 저장됩니다. 설정에서 백업할 수 있어요.</p>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form id="settingsForm" method="dialog">
+      <h2>설정</h2>
+      <label class="field">한 달 용돈 (원)
+        <input type="number" id="allowance" min="0" max="100000000" step="1" inputmode="numeric" required>
+      </label>
+      <label class="field">용돈 받는 날 (1~31일)
+        <input type="number" id="payday" min="1" max="31" step="1" inputmode="numeric" required>
+      </label>
+      <label class="field">이번 달 저축 목표 (원)
+        <input type="number" id="saving" min="0" max="100000000" step="1" inputmode="numeric" required>
+      </label>
+      <div class="backup">
+        <button type="button" class="ghost" id="exportBtn">백업 내려받기</button>
+        <label class="ghost file">백업 불러오기
+          <input type="file" id="importFile" accept="application/json">
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" class="ghost" id="closeSettings">닫기</button>
+        <button type="submit" class="primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
