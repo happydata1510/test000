@@ -1,16 +1,10 @@
-// GET /api/visits : 모인 접속 기록을 JSON으로 돌려준다. (관리자 전용)
-//   헤더  Authorization: Bearer <ADMIN_KEY>
+// GET /api/visits : 모인 접속 기록을 JSON으로 돌려준다. (누구나 조회 가능)
 //   옵션  ?date=2026-12-09  해당 날짜만
 import { get, list } from '@vercel/blob';
 
 const MAX_RECORDS = 1000;
 
 export async function GET(request) {
-  const key = process.env.ADMIN_KEY;
-  if (!key || request.headers.get('authorization') !== `Bearer ${key}`) {
-    return Response.json({ error: 'unauthorized' }, { status: 401 });
-  }
-
   const date = new URL(request.url).searchParams.get('date');
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return Response.json({ error: 'date must be YYYY-MM-DD' }, { status: 400 });
@@ -38,6 +32,7 @@ export async function GET(request) {
 
   return Response.json(
     { total: blobs.length, returned: visits.length, visits },
-    { headers: { 'Cache-Control': 'no-store' } },
+    // 공개 조회라서 Blob 무료 한도를 아끼도록 Vercel에서 1분간 캐시한다.
+    { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=60' } },
   );
 }

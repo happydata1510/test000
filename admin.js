@@ -119,21 +119,14 @@ function render(data, date) {
 }
 
 async function load() {
-  const key = $('key').value.trim();
   const date = $('date').value;
   $('loadBtn').disabled = true;
   $('report').hidden = true;
   $('message').textContent = '불러오는 중...';
   try {
-    const res = await fetch(`/api/visits${date ? `?date=${date}` : ''}`, {
-      headers: { Authorization: `Bearer ${key}` },
-      cache: 'no-store',
-    });
-    if (res.status === 401) throw new Error('관리자 키가 맞지 않거나 Vercel에 ADMIN_KEY가 설정되지 않았어요.');
+    const res = await fetch(`/api/visits${date ? `?date=${date}` : ''}`);
     if (!res.ok) throw new Error(`불러오지 못했어요 (${res.status}). Vercel의 Blob 저장소 연결을 확인해 주세요.`);
     report = await res.json();
-    // 이 탭을 닫으면 키는 지워진다.
-    sessionStorage.setItem('admin-key', key);
     render(report, date);
   } catch (error) {
     $('message').textContent = error instanceof TypeError ? '서버에 연결할 수 없어요. 배포된 주소에서 열어주세요.' : error.message;
@@ -156,4 +149,4 @@ $('downloadBtn').addEventListener('click', () => {
   URL.revokeObjectURL(url);
 });
 
-$('key').value = sessionStorage.getItem('admin-key') || '';
+load();
