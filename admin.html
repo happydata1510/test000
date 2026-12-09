@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>용돈지기 - 접속 로그</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .app { max-width: 960px; }
+    form { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+    form .primary { flex: 0 0 auto; padding: 11px 24px; }
+    #message { margin-top: 12px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    .tiles .card { margin: 0; }
+    .tiles .hero { font-size: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .grid .card { margin: 0; min-width: 0; }
+    .category-head { gap: 8px; }
+    .category-head span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .category-head span:last-child { white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--sub); font-weight: 500; }
+    td { max-width: 220px; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+    .table-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .table-head h2 { margin: 0; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>접속 로그</h1>
+    </header>
+
+    <section class="card">
+      <form id="loadForm">
+        <label class="field">관리자 키 (ADMIN_KEY)
+          <input type="password" id="key" autocomplete="current-password" required>
+        </label>
+        <label class="field">날짜 (비우면 전체)
+          <input type="date" id="date">
+        </label>
+        <button type="submit" class="primary" id="loadBtn">불러오기</button>
+      </form>
+      <p class="hint" id="message" role="status"></p>
+    </section>
+
+    <div id="report" hidden>
+      <div class="tiles">
+        <section class="card"><p class="label">접속 수</p><p class="hero" id="totalCount"></p></section>
+        <section class="card"><p class="label">방문자 수</p><p class="hero" id="visitorCount"></p></section>
+        <section class="card"><p class="label">오늘 접속</p><p class="hero" id="todayCount"></p></section>
+      </div>
+
+      <div class="grid">
+        <section class="card"><h2>날짜별 접속 (최근 14일)</h2><ul class="category-list" id="byDay"></ul></section>
+        <section class="card"><h2>기기</h2><ul class="category-list" id="byDevice"></ul></section>
+        <section class="card"><h2>브라우저</h2><ul class="category-list" id="byBrowser"></ul></section>
+        <section class="card"><h2>국가</h2><ul class="category-list" id="byCountry"></ul></section>
+        <section class="card"><h2>유입 경로</h2><ul class="category-list" id="byReferrer"></ul></section>
+      </div>
+
+      <section class="card">
+        <div class="table-head">
+          <h2>전체 기록</h2>
+          <button type="button" class="ghost" id="downloadBtn">JSON 내려받기</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>시각 (한국)</th><th>방문자</th><th>기기</th><th>브라우저</th><th>국가</th><th>유입 경로</th><th>화면</th><th>언어</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
